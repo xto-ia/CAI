@@ -7,7 +7,6 @@ class HotkeyManager(QObject):
         super().__init__()
         self.signals = WorkerSignals()
 
-        # Використовуємо нативний і чистий формат для бібліотеки keyboard
         self.shortcuts_config = {
             'ctrl+alt+shift+q': 'quit_application',
             'ctrl+alt+shift+s': 'open_gui',

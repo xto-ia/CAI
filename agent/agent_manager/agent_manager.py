@@ -20,7 +20,7 @@ class AgentManager():
         self.is_thinking = False
 
         self.config_manager = ConfigManager()
-        self.clip = TkClipboard()
+        self.clip = NativeTextReader()
         self.notification_system = NotificationSystem()
 
         self.max_agent_life_time = self.config_manager.load().life_time
@@ -30,18 +30,19 @@ class AgentManager():
         if self.timer != None:
             self.timer.cancel()
             self.timer = None
+
+        task = self.clip.read()
+        #print(task)
+
         if not self.is_initialized:
             self.initialize_agent()
 
-        task = self.clip.paste()
-        #print(task)
         if task == "":
             self.notification_system.error_msg()
             return
-        decision = self.agent.solve_task(task)
-        self.clip.copy(decision)
-        self.notification_system.msg()
-        #print(decision)
+        self.last_task = task
+
+        self.get_ansver(task)
 
         self.last_request_time = time.time()
         self.is_thinking = False
@@ -49,6 +50,14 @@ class AgentManager():
         self.timer = threading.Timer(self.max_agent_life_time, self.free_up_memory)
         self.timer.daemon = True
         self.timer.start()
+
+    def get_ansver(self, task):
+        decision = self.agent.solve_task(task)
+        if decision == "":
+            self.notification_system.error_msg()
+            return
+        self.clip.copy(decision)
+        self.notification_system.msg()
 
     def destroy_data(self):
         app_setings = self.config_manager.load()

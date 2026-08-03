@@ -14,12 +14,6 @@ def main():
         hotkey_manager.stop()
         app.quit()
 
-    # '<ctrl>+<alt>+<shift>+Q': 'quit application',
-    # '<ctrl>+<alt>+<shift>+S': 'open gui',
-    # '<ctrl>+<alt>+<shift>+A': 'to ask',
-    # '<ctrl>+<alt>+<shift>+X': 'load into memory',
-    # '<ctrl>+<alt>+<shift>+F': 'free up memory',
-
     def handle_hotkey(action_name):
         match action_name:
             case 'open_gui':

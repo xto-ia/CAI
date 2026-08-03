@@ -38,6 +38,12 @@ class Agent():
         llm_loader = LLM_LOADER()
         self.llm = llm_loader.initialize_model(model_path, app_config.context)
 
+        self.solve_task_functions = {
+            "CODE": self.solve_programing_task,
+            "QUESTION": self.solve_qa_task,
+            "ERROR": self.solve_error,
+        }
+
     def _get_response(self,system_prompt: str, user_prompt: str) -> str:
         response = self.llm.create_chat_completion(
             messages=[
@@ -52,9 +58,28 @@ class Agent():
         )
         return response['choices'][0]['message']['content']
 
-    def solve_task(self, task: str) -> str:
-        response = self._get_response(get_system_prompt(self.language), task)
+    def clasificate_task(self, task: str) -> str:
+        response = self._get_response(get_qualification_prompt(), task)
+        return response.split(" ")[0].strip()
+
+    def solve_programing_task(self, task: str) -> str:
+        response = self._get_response(get_code_generation_prompt(self.language), task)
         return self.extract_code_if_it_is(response)
+
+    def solve_qa_task(self, task: str) -> str:
+        response = self._get_response(get_qa_prompt(), task)
+        return response
+
+    def solve_error(self, task: str) -> str:
+        return ""
+
+    def solve_task(self, task: str) -> str:
+        type = self.clasificate_task(task)
+        print(type)
+        print(task)
+        if type in self.solve_task_functions:
+            return self.solve_task_functions[type](task)
+        return self.solve_error(task)
 
     def extract_code_if_it_is(self, response):
         start_tag = "[START_CODE]"

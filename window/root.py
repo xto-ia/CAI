@@ -159,7 +159,7 @@ class Window(QMainWindow):
         app_config = self.config_manager.load()
 
         if self.model_combo.count() > 0 and self.model_combo.itemText(0) != "No models found":
-            index = self.model_combo.findText(app_config.model.split('/')[-1])
+            index = self.model_combo.findText(app_config.model.split('\\')[-1])
             self.model_combo.setCurrentIndex(0 if index == -1 else index)
         elif app_config.model != "None":
             app_config.model = "None"
