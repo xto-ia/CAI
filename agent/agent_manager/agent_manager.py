@@ -31,6 +31,8 @@ class AgentManager():
             self.timer.cancel()
             self.timer = None
 
+        self.notification_system.start_process_msg()
+
         task = self.clip.read()
         #print(task)
 
@@ -57,7 +59,7 @@ class AgentManager():
             self.notification_system.error_msg()
             return
         self.clip.copy(decision)
-        self.notification_system.msg()
+        self.notification_system.success_msg()
 
     def destroy_data(self):
         app_setings = self.config_manager.load()
@@ -80,7 +82,7 @@ class AgentManager():
             self.timer.daemon = True
             self.timer.start()
 
-    def forced_stop(self):
+    def forced_stop(self, play_sound = True):
         if not self.is_initialized:
             return
         self.timer.cancel()
@@ -88,13 +90,18 @@ class AgentManager():
         gc.collect()
         self.last_request_time = -1
         self.free_up_memory()
+        if play_sound:
+            self.notification_system.success_msg()
 
     def initialize_agent(self):
         if self.is_initializing:
             return
         if self.is_initialized:
-            self.forced_stop()
+            self.forced_stop(False)
         self.is_initializing = True
+
+        if not self.is_thinking:
+            self.notification_system.start_process_msg()
 
         self.last_request_time = time.time()
         self.agent = Agent()
@@ -104,6 +111,8 @@ class AgentManager():
             self.timer = threading.Timer(self.max_agent_life_time, self.free_up_memory)
             self.timer.daemon = True
             self.timer.start()
+
+            self.notification_system.success_msg()
 
         self.is_initializing = False
         self.is_initialized = True

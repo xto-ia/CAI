@@ -44,6 +44,7 @@ class Window(QMainWindow):
         self.always_active_check.toggled.connect(self.save_data)
         self.play_sound_check.toggled.connect(self.save_data)
         self.life_time_input.textChanged.connect(self.save_data)
+        self.caps_blinking_check.toggled.connect(self.save_data)
 
     def setup_ui(self):
         main_widget = QWidget()
@@ -113,9 +114,24 @@ class Window(QMainWindow):
 
         self.always_active_label = QLabel("Always active")
         self.always_active_check = QCheckBox()
+
+        self.caps_blinking_label = QLabel("Caps blinking")
+        self.caps_blinking_check = QCheckBox()
+
+        active_caps_layout = QHBoxLayout()
+        active_caps_layout.setContentsMargins(0, 0, 0, 0)
+
+        active_caps_layout.addWidget(self.always_active_check)
+        active_caps_layout.addSpacing(40)
+
+        active_caps_layout.addWidget(self.caps_blinking_label)
+        active_caps_layout.addSpacing(53)
+        active_caps_layout.addWidget(self.caps_blinking_check)
+
+        active_caps_layout.addStretch()
+
         form_layout.addWidget(self.always_active_label, 5, 0)
-        form_layout.addWidget(self.always_active_check, 5, 1,
-                              alignment=Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+        form_layout.addLayout(active_caps_layout, 5, 1)
 
         self.play_sound_label = QLabel("Play sound")
         self.play_sound_check = QCheckBox()
@@ -171,6 +187,7 @@ class Window(QMainWindow):
         self.life_time_input.setText(str(app_config.life_time))
         self.always_active_check.setChecked(app_config.always_active_check)
         self.play_sound_check.setChecked(app_config.play_sound_check)
+        self.caps_blinking_check.setChecked(app_config.caps_blink_check)
 
     def save_data(self):
         data = self.get_from_ui()
@@ -182,6 +199,7 @@ class Window(QMainWindow):
         app_config.always_active_check = data[4]
         app_config.play_sound_check = data[5]
         app_config.life_time = int(data[6]) if data[6] != "" else 1
+        app_config.caps_blink_check = data[7]
         self.config_manager.save()
 
     def get_from_ui(self):
@@ -192,7 +210,8 @@ class Window(QMainWindow):
         always_active = self.always_active_check.isChecked()
         play_sound = self.play_sound_check.isChecked()
         life_time = self.life_time_input.text()
-        return (model_name, context_size, language, vram_buffer, always_active, play_sound, life_time)
+        caps_blinking = self.caps_blinking_check.isChecked()
+        return (model_name, context_size, language, vram_buffer, always_active, play_sound, life_time, caps_blinking)
 
     def show_restart_button(self):
         self.restart_button.show()

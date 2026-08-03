@@ -12,6 +12,7 @@ class AppSettings:
     always_active_check: bool = False
     play_sound_check: bool = True
     life_time: int = 180
+    caps_blink_check: bool = True
 
 
 class ConfigManager:
