@@ -21,6 +21,8 @@ def main():
             case 'quit_application':
                 shutdown_app()
                 return
+            case 'close_gui':
+                window.hide()
             case 'to_ask':
                 agent_manager.to_ask()
             case 'load_into_memory':

@@ -10,6 +10,7 @@ class HotkeyManager(QObject):
         self.shortcuts_config = {
             'ctrl+alt+shift+q': 'quit_application',
             'ctrl+alt+shift+s': 'open_gui',
+            'ctrl+alt+shift+c': 'close_gui',
             'ctrl+alt+shift+a': 'to_ask',
             'ctrl+alt+shift+x': 'load_into_memory',
             'ctrl+alt+shift+f': 'free_up_memory',

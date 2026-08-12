@@ -12,6 +12,7 @@ ASCII_LOGO = """   █████████    █████████   
 SHORTCUTS_TEXT = (
     "ctrl + alt + shift + Q : quit application\n"
     "ctrl + alt + shift + S : open gui\n"
+    "ctrl + alt + shift + C : close gui\n"
     "ctrl + alt + shift + A : to ask\n"
     "ctrl + alt + shift + X : load into memory\n"
     "ctrl + alt + shift + F : free up memory"
